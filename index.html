@@ -31,15 +31,26 @@
   :focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
 
   /* top bar: same as felicianevin.com */
-  .bar { background: var(--pine); color: var(--sand); border-bottom: 1px solid var(--pine-line); }
+  .bar { position: sticky; top: 0; z-index: 20; background: rgba(16,36,29,.94); backdrop-filter: blur(10px); color: var(--sand); border-bottom: 1px solid var(--pine-line); }
   .bar .in { max-width: 1160px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; gap: 20px; min-height: 74px; }
   .brand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em; line-height: 1.05; text-decoration: none; white-space: nowrap; }
   .brand small { display: block; font: 500 .62rem "DM Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--copper); margin-top: 3px; }
-  .bar nav { margin-left: auto; display: flex; gap: 22px; align-items: center; }
-  .bar nav a { font-size: .96rem; color: var(--sand); opacity: .82; text-decoration: none; }
-  .bar nav a:hover { opacity: 1; }
-  .bar nav a.navbtn { background: var(--copper); color: var(--pine); opacity: 1; padding: 11px 20px; border-radius: 99px; font-weight: 700; font-size: .9rem; }
-  @media (max-width: 620px) { .bar nav a:not(.navbtn) { display: none; } .bar .in { padding: 0 18px; } }
+  nav.top { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+  nav.top a { font-size: .96rem; color: var(--sand); opacity: .82; text-decoration: none; }
+  nav.top a:hover, nav.top a[aria-current="page"] { opacity: 1; }
+  nav.top a[aria-current="page"] { box-shadow: 0 2px 0 var(--copper); }
+  nav.top a.navbtn { background: var(--copper); color: var(--pine); opacity: 1; padding: 11px 20px; border-radius: 99px; font-weight: 700; font-size: .9rem; box-shadow: none; }
+  .menu { display: none; border: 1px solid var(--pine-line); background: transparent; color: var(--sand); border-radius: 99px; width: 42px; height: 42px; cursor: pointer; font-size: 1.05rem; place-items: center; }
+  @media (min-width: 861px) { nav.top .links { display: flex; gap: 26px; align-items: center; margin-right: 12px; } }
+  @media (max-width: 860px) {
+    .menu { display: grid; }
+    nav.top .links { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--pine); border-bottom: 1px solid var(--pine-line); padding: 8px 28px 18px; flex-direction: column; }
+    nav.top .links.open { display: flex; }
+    nav.top .links a { padding: 14px 0; border-bottom: 1px solid var(--pine-line); font-size: 1.05rem; }
+    nav.top a[aria-current="page"] { box-shadow: none; color: var(--copper); }
+    nav.top a.navbtn { display: none; }
+  }
+  @media (max-width: 620px) { .bar .in { padding: 0 18px; } nav.top .links { padding: 8px 18px 18px; } }
 
   /* hero band */
   .band {
@@ -66,7 +77,7 @@
   .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px 4.5rem; }
   @media (max-width: 620px) { .wrap { padding: 0 18px 3.5rem; } }
 
-  .searchbar { position: sticky; top: 0; background: var(--sand-2); padding: 1.3rem 0 1rem; z-index: 5; }
+  .searchbar { position: sticky; top: 75px; background: var(--sand-2); padding: 1.3rem 0 1rem; z-index: 5; }
   .searchbar input {
     width: 100%;
     font: 400 1.05rem "DM Sans", sans-serif;
@@ -156,11 +167,17 @@
 <div class="bar">
   <div class="in">
     <a class="brand" href="https://felicianevin.com/">Felicia Nevin<small>California real estate</small></a>
-    <nav aria-label="Main">
-      <a href="https://felicianevin.com/buy/">Buy</a>
-      <a href="https://felicianevin.com/sell/">Sell</a>
-      <a href="https://felicianevin.com/resources/">Resources</a>
+    <nav class="top" aria-label="Main">
+      <div class="links" id="navlinks">
+        <a href="https://felicianevin.com/buy/">Buy</a>
+        <a href="https://felicianevin.com/sell/">Sell</a>
+        <a href="https://felicianevin.com/resources/">Resources</a>
+        <a href="https://felicianevin.com/#newsletter">Newsletter</a>
+        <a href="/" aria-current="page">Vendors</a>
+        <a href="https://felicianevin.com/#start">Contact</a>
+      </div>
       <a class="navbtn" href="https://felicianevin.com/#start">Get started</a>
+      <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">&#9776;</button>
     </nav>
   </div>
 </div>
@@ -319,4 +336,10 @@ function refresh() {
 }
 q.addEventListener('input', refresh);
 refresh();
+
+const menu = document.getElementById('menu'), links = document.getElementById('navlinks');
+if (menu && links) menu.addEventListener('click', function () {
+  const open = links.classList.toggle('open');
+  menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
 </script>
