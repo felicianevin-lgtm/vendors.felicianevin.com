@@ -21,34 +21,34 @@ page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <title>Trusted Vendors</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap">
 <style>
   * {{ margin:0; padding:0; box-sizing:border-box; }}
   @page {{ size: letter; margin: 0.5in 0.6in 0.55in; }}
-  body {{ background:#fff; color:#1E1B17; font-family:'Jost',sans-serif; font-weight:300;
+  body {{ background:#fff; color:#10241D; font-family:'DM Sans',sans-serif; font-weight:400;
          -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
   header {{ text-align:center; margin-bottom: 11pt; }}
-  .eyebrow {{ font-family:'Montserrat',sans-serif; font-weight:500; font-size:8pt; letter-spacing:.38em; text-indent:.38em; color:#1E1B17; }}
+  .eyebrow {{ font-family:'DM Sans',sans-serif; font-weight:500; font-size:8pt; letter-spacing:.38em; text-indent:.38em; color:#10241D; }}
   h1 {{ font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; font-size:30pt; letter-spacing:.03em; margin-top:5pt; }}
-  .credo {{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:10.5pt; color:#6E675C; margin-top:5pt; }}
-  .credo b {{ color:#A08C63; font-weight:500; }}
-  .rule {{ width:1.5in; height:.75pt; background:#C9BB9C; margin:9pt auto 0; }}
+  .credo {{ font-family:'DM Sans',sans-serif; font-size:10.5pt; color:#4A5A50; margin-top:5pt; }}
+  .credo b {{ color:#9C5518; font-weight:500; }}
+  .rule {{ width:1.5in; height:.75pt; background:#D98B4A; margin:9pt auto 0; }}
 
   .cols {{ columns:2; column-gap:.42in; }}
   .cat {{ break-inside:avoid; margin-bottom:5.5pt; }}
-  .cat h2 {{ display:flex; align-items:center; gap:7pt; font-family:'Montserrat',sans-serif; font-weight:500;
-             font-size:7pt; letter-spacing:.22em; text-transform:uppercase; color:#A08C63; margin-bottom:2pt; }}
-  .cat h2::after {{ content:''; flex:1; height:.6pt; background:#E5DFD2; }}
+  .cat h2 {{ display:flex; align-items:center; gap:7pt; font-family:'DM Sans',sans-serif; font-weight:500;
+             font-size:7pt; letter-spacing:.22em; text-transform:uppercase; color:#9C5518; margin-bottom:2pt; }}
+  .cat h2::after {{ content:''; flex:1; height:.6pt; background:#CFC5AD; }}
   .v {{ display:flex; align-items:baseline; gap:5pt; padding:.7pt 0; font-size:8.2pt; }}
-  .v .n {{ color:#1E1B17; }}
-  .v .dots {{ flex:1; border-bottom:.6pt dotted #D9D2C2; transform:translateY(-2pt); }}
-  .v .p {{ color:#6E675C; white-space:nowrap; font-variant-numeric:tabular-nums; }}
+  .v .n {{ color:#10241D; }}
+  .v .dots {{ flex:1; border-bottom:.6pt dotted #CFC5AD; transform:translateY(-2pt); }}
+  .v .p {{ color:#4A5A50; white-space:nowrap; font-variant-numeric:tabular-nums; }}
 
-  footer {{ margin-top:12pt; border-top:.6pt solid #E5DFD2; padding-top:8pt; text-align:center; break-inside:avoid; }}
-  .agent {{ font-family:'Montserrat',sans-serif; font-weight:500; font-size:8.5pt; letter-spacing:.3em; text-indent:.3em; text-transform:uppercase; }}
-  .title {{ font-family:'Montserrat',sans-serif; font-size:6pt; letter-spacing:.3em; text-indent:.3em; text-transform:uppercase; color:#A08C63; margin-top:3pt; }}
-  .contact {{ font-size:8pt; color:#6E675C; margin-top:4pt; }}
-  .disclaimer {{ font-size:6.6pt; line-height:1.5; color:#9A9182; max-width:6in; margin:6pt auto 0; }}
+  footer {{ margin-top:12pt; border-top:.6pt solid #CFC5AD; padding-top:8pt; text-align:center; break-inside:avoid; }}
+  .agent {{ font-family:'DM Sans',sans-serif; font-weight:500; font-size:8.5pt; letter-spacing:.3em; text-indent:.3em; text-transform:uppercase; }}
+  .title {{ font-family:'DM Sans',sans-serif; font-size:6pt; letter-spacing:.3em; text-indent:.3em; text-transform:uppercase; color:#9C5518; margin-top:3pt; }}
+  .contact {{ font-size:8pt; color:#4A5A50; margin-top:4pt; }}
+  .disclaimer {{ font-size:6.6pt; line-height:1.5; color:#4A5A50; max-width:6in; margin:6pt auto 0; }}
 </style></head><body>
 <header>
   <div class="eyebrow">FELICIA NEVIN &middot; SACRAMENTO &middot; PLACER &middot; EL DORADO</div>
@@ -61,8 +61,8 @@ page = f"""<!DOCTYPE html>
 </div>
 <footer>
   <div class="agent">Felicia Nevin</div>
-  <div class="title">California real estate agent &middot; CA DRE #01961050 &middot; eXp Realty of California, Inc. DRE #01878277</div>
-  <div class="contact">felicianevin.com &middot; vendors.felicianevin.com</div>
+  <div class="title">California Real Estate Salesperson &middot; CA DRE #01961050 &middot; eXp Realty of California, Inc. &middot; CA DRE #01878277</div>
+  <div class="contact">2603 Camino Ramon, Suite 200, San Ramon, CA 94583 &middot; felicianevin.com &middot; vendors.felicianevin.com</div>
   <p class="disclaimer">Buyers &amp; Sellers: make your selections independently. These professionals do not and cannot compensate me &mdash; directly or indirectly &mdash; in exchange for my endorsement.</p>
 </footer>
 </body></html>"""
